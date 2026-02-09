@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SANTAI | Traditional Malay Wellness</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        spa: {
+                            green: '#4A5D4F',   /* Deep Sage */
+                            light: '#8F9E8B',   /* Light Sage */
+                            cream: '#F9F7F2',   /* Off White */
+                            sand: '#E6DFD3',    /* Beige */
+                            text: '#2C2C2C'     /* Charcoal */
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "url('https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Smooth Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F9F7F2; }
+        ::-webkit-scrollbar-thumb { background: #8F9E8B; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #4A5D4F; }
+        
+        /* Animation Classes */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            will-change: opacity, visibility;
+        }
+        .fade-in-up.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* Image Hover Zoom */
+        .img-zoom-container { overflow: hidden; }
+        .img-zoom { transition: transform 0.7s ease; }
+        .img-zoom:hover { transform: scale(1.05); }
+    </style>
+</head>
+<body class="bg-spa-cream text-spa-text font-sans antialiased selection:bg-spa-green selection:text-white">
+
+    <nav x-data="{ mobileMenuOpen: false, scrolled: false }" 
+         @scroll.window="scrolled = (window.pageYOffset > 50)"
+         :class="scrolled ? 'bg-white/90 backdrop-blur-md shadow-sm py-4' : 'bg-transparent py-6'"
+         class="fixed w-full top-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="flex flex-col items-center group">
+                <span class="text-3xl font-serif font-bold tracking-[0.2em] text-spa-green group-hover:opacity-80 transition-opacity">SANTAI</span>
+                <span class="text-[0.6rem] uppercase tracking-[0.4em] text-gray-500">Wellness & Spa</span>
+            </a>
+
+            <div class="hidden md:flex space-x-10 text-xs font-medium tracking-widest uppercase text-gray-600">
+                <a href="#about" class="hover:text-spa-green transition-colors">Philosophy</a>
+                <a href="#treatments" class="hover:text-spa-green transition-colors">Treatments</a>
+                <a href="#ambiance" class="hover:text-spa-green transition-colors">Ambiance</a>
+                <a href="#contact" class="hover:text-spa-green transition-colors">Contact</a>
+            </div>
+
+            <div class="hidden md:block">
+                <a href="#book" class="px-8 py-3 bg-spa-green text-white text-xs font-bold tracking-widest uppercase hover:bg-spa-light transition-colors duration-300 rounded-sm">
+                    Book Session
+                </a>
+            </div>
+
+            <button @click="mobileMenuOpen = !mobileMenuOpen" class="md:hidden text-spa-green focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path x-show="!mobileMenuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"></path>
+                    <path x-show="mobileMenuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+
+        <div x-show="mobileMenuOpen" 
+             x-transition.opacity
+             class="absolute top-full left-0 w-full bg-spa-cream h-screen md:hidden flex flex-col items-center pt-20 space-y-8 z-40">
+            <a href="#about" @click="mobileMenuOpen = false" class="text-xl font-serif text-spa-green">Philosophy</a>
+            <a href="#treatments" @click="mobileMenuOpen = false" class="text-xl font-serif text-spa-green">Treatments</a>
+            <a href="#ambiance" @click="mobileMenuOpen = false" class="text-xl font-serif text-spa-green">Ambiance</a>
+            <a href="#book" @click="mobileMenuOpen = false" class="px-8 py-3 bg-spa-green text-white text-sm tracking-widest uppercase">Book Now</a>
+        </div>
+    </nav>
+
+    <header class="relative h-screen flex items-center justify-center bg-hero-pattern bg-cover bg-center bg-fixed">
+        <div class="absolute inset-0 bg-black/20"></div> <div class="relative z-10 text-center px-6 max-w-3xl mx-auto fade-in-up is-visible">
+            <span class="block text-white uppercase tracking-[0.4em] text-xs md:text-sm mb-4 font-medium">Escape the City</span>
+            <h1 class="text-5xl md:text-7xl font-serif text-white mb-6 leading-tight">
+                Sanctuary for <br> the <span class="italic">Senses</span>
+            </h1>
+            <p class="text-white/90 text-lg font-light leading-relaxed mb-10 max-w-xl mx-auto">
+                Experience the ancient healing art of <span class="italic">Urut Melayu</span>. 
+                A journey of relaxation using indigenous spices, floral baths, and traditional techniques.
+            </p>
+            <a href="#treatments" class="inline-block border border-white text-white px-10 py-4 text-xs font-bold tracking-widest uppercase hover:bg-white hover:text-spa-green transition-all duration-500">
+                Explore Menu
+            </a>
+        </div>
+    </header>
+
+    <section id="about" class="py-24 bg-spa-cream relative">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="lg:w-1/2 grid grid-cols-2 gap-4 fade-in-up">
+                    <div class="space-y-4 mt-8">
+                        <div class="img-zoom-container rounded-lg shadow-lg">
+                            <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="img-zoom w-full h-64 object-cover" alt="Spa Oil">
+                        </div>
+                        <div class="img-zoom-container rounded-lg shadow-lg">
+                            <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="img-zoom w-full h-48 object-cover" alt="Massage">
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="img-zoom-container rounded-lg shadow-lg">
+                            <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="img-zoom w-full h-48 object-cover" alt="Relax">
+                        </div>
+                        <div class="img-zoom-container rounded-lg shadow-lg">
+                            <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="img-zoom w-full h-64 object-cover" alt="Tea">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:w-1/2 fade-in-up">
+                    <span class="text-spa-green uppercase tracking-widest text-xs font-bold mb-2 block">Our Philosophy</span>
+                    <h2 class="text-4xl md:text-5xl font-serif text-spa-text mb-6">Rooted in Malay Tradition</h2>
+                    <p class="text-gray-600 leading-relaxed mb-6 font-light">
+                        Inspired by the purity of the Malaysian rainforest, SANTAI brings you back to nature. We utilize 100% natural, locally sourced ingredients—from lemongrass and ginger to coconut milk and hibiscus.
+                    </p>
+                    <p class="text-gray-600 leading-relaxed mb-8 font-light">
+                        Our therapists are trained in the generational art of *Urut*, designed not just to relax the body, but to improve circulation and restore your inner vitality (*Semangat*).
+                    </p>
+                    <div class="flex items-center space-x-4 text-spa-green">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 13l4 4L19 7"></path></svg>
+                        <span class="text-sm font-medium tracking-wide">Certified Organic Oils</span>
+                    </div>
+                    <div class="flex items-center space-x-4 text-spa-green mt-2">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 13l4 4L19 7"></path></svg>
+                        <span class="text-sm font-medium tracking-wide">Private Luxury Suites</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="treatments" class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in-up">
+                <span class="text-spa-green uppercase tracking-widest text-xs font-bold">Curated Wellness</span>
+                <h2 class="text-4xl md:text-5xl font-serif text-spa-text mt-3">Signature Rituals</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <div class="bg-spa-cream group hover:shadow-xl transition-shadow duration-300 fade-in-up">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Massage" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    </div>
+                    <div class="p-8 text-center">
+                        <h3 class="text-2xl font-serif text-spa-green mb-2">The Santai Signature</h3>
+                        <p class="text-xs font-bold tracking-widest text-gray-400 mb-4">90 MINS | RM 280</p>
+                        <p class="text-gray-600 text-sm font-light leading-relaxed mb-6">A fusion of traditional Malay Urut and aromatherapy. Uses warm herbal pouches to soothe muscle tension.</p>
+                        <a href="#book" class="text-xs uppercase tracking-widest border-b border-spa-green pb-1 hover:text-spa-green">Book This</a>
+                    </div>
+                </div>
+
+                <div class="bg-spa-cream group hover:shadow-xl transition-shadow duration-300 fade-in-up">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1570174006282-ba33055447a3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Facial" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    </div>
+                    <div class="p-8 text-center">
+                        <h3 class="text-2xl font-serif text-spa-green mb-2">Bunga Raya Glow</h3>
+                        <p class="text-xs font-bold tracking-widest text-gray-400 mb-4">60 MINS | RM 220</p>
+                        <p class="text-gray-600 text-sm font-light leading-relaxed mb-6">An organic facial using hibiscus extract (Malaysia's national flower) to brighten and firm the skin.</p>
+                        <a href="#book" class="text-xs uppercase tracking-widest border-b border-spa-green pb-1 hover:text-spa-green">Book This</a>
+                    </div>
+                </div>
+
+                <div class="bg-spa-cream group hover:shadow-xl transition-shadow duration-300 fade-in-up">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1531835551805-16d864c8d311?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Bath" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    </div>
+                    <div class="p-8 text-center">
+                        <h3 class="text-2xl font-serif text-spa-green mb-2">Mandi Bunga</h3>
+                        <p class="text-xs font-bold tracking-widest text-gray-400 mb-4">45 MINS | RM 150</p>
+                        <p class="text-gray-600 text-sm font-light leading-relaxed mb-6">A royal floral bath ritual to cleanse your aura. Seven types of fragrant flowers in warm spring water.</p>
+                        <a href="#book" class="text-xs uppercase tracking-widest border-b border-spa-green pb-1 hover:text-spa-green">Book This</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="ambiance" class="py-20 bg-spa-green text-center text-white relative bg-fixed" style="background-image: url('https://www.transparenttextures.com/patterns/cubes.png');">
+        <div class="container mx-auto px-6 fade-in-up">
+            <h2 class="text-3xl md:text-5xl font-serif mb-6">"Quiet the mind, and the soul will speak."</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12 max-w-4xl mx-auto">
+                <div class="text-center">
+                    <span class="block text-3xl font-serif mb-1">03</span>
+                    <span class="text-xs uppercase tracking-widest opacity-70">Private Suites</span>
+                </div>
+                <div class="text-center">
+                    <span class="block text-3xl font-serif mb-1">12</span>
+                    <span class="text-xs uppercase tracking-widest opacity-70">Expert Therapists</span>
+                </div>
+                <div class="text-center">
+                    <span class="block text-3xl font-serif mb-1">100%</span>
+                    <span class="text-xs uppercase tracking-widest opacity-70">Natural Oils</span>
+                </div>
+                <div class="text-center">
+                    <span class="block text-3xl font-serif mb-1">4.9</span>
+                    <span class="text-xs uppercase tracking-widest opacity-70">Google Rating</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="book" class="py-24 bg-spa-cream">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto bg-white shadow-2xl rounded-sm overflow-hidden flex flex-col md:flex-row fade-in-up">
+                
+                <div class="md:w-1/3 bg-cover bg-center hidden md:block" style="background-image: url('https://images.unsplash.com/photo-1596178065887-1198b6148b2b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                    <div class="h-full w-full bg-spa-green/30 backdrop-brightness-75 p-8 flex flex-col justify-end">
+                        <p class="text-white font-serif text-2xl italic">"Your wellness journey begins here."</p>
+                    </div>
+                </div>
+
+                <div class="md:w-2/3 p-10 md:p-16">
+                    <div class="mb-8">
+                        <span class="text-spa-green uppercase tracking-widest text-xs font-bold">Reservation</span>
+                        <h2 class="text-3xl font-serif text-spa-text mt-2">Book an Appointment</h2>
+                        <p class="text-gray-400 text-sm mt-2">We will confirm your slot via WhatsApp immediately.</p>
+                    </div>
+
+                    <form id="bookingForm" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider text-gray-500 mb-2">Name</label>
+                                <input type="text" id="name" required class="w-full bg-spa-cream border-none p-4 text-sm focus:ring-1 focus:ring-spa-green placeholder-gray-400" placeholder="Your Name">
+                            </div>
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider text-gray-500 mb-2">Phone</label>
+                                <input type="tel" id="phone" required class="w-full bg-spa-cream border-none p-4 text-sm focus:ring-1 focus:ring-spa-green placeholder-gray-400" placeholder="+60...">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-gray-500 mb-2">Treatment</label>
+                            <select id="treatment" class="w-full bg-spa-cream border-none p-4 text-sm focus:ring-1 focus:ring-spa-green text-gray-600">
+                                <option>The Santai Signature (90m)</option>
+                                <option>Bunga Raya Glow Facial (60m)</option>
+                                <option>Mandi Bunga Ritual (45m)</option>
+                                <option>Traditional Foot Massage (45m)</option>
+                                <option>Couple's Retreat Package (2h)</option>
+                            </select>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider text-gray-500 mb-2">Date</label>
+                                <input type="date" id="date" required class="w-full bg-spa-cream border-none p-4 text-sm focus:ring-1 focus:ring-spa-green text-gray-600">
+                            </div>
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider text-gray-500 mb-2">Time</label>
+                                <select id="time" class="w-full bg-spa-cream border-none p-4 text-sm focus:ring-1 focus:ring-spa-green text-gray-600">
+                                    <option>10:00 AM</option>
+                                    <option>11:00 AM</option>
+                                    <option>12:00 PM</option>
+                                    <option>2:00 PM</option>
+                                    <option>4:00 PM</option>
+                                    <option>6:00 PM</option>
+                                    <option>8:00 PM</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full bg-spa-green text-white font-bold uppercase tracking-widest py-4 hover:bg-spa-text transition-colors duration-300 shadow-lg mt-4">
+                            Send Request via WhatsApp
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="bg-spa-text text-white py-16">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between gap-12 text-center md:text-left">
+                
+                <div class="md:w-1/3">
+                    <h3 class="text-3xl font-serif mb-4">SANTAI<span class="text-spa-light">.</span></h3>
+                    <p class="text-gray-400 text-sm leading-relaxed max-w-xs mx-auto md:mx-0">
+                        A boutique wellness sanctuary in the heart of Kuala Lumpur. Reconnecting you with nature through traditional Malay healing arts.
+                    </p>
+                </div>
+
+                <div class="md:w-1/3">
+                    <h4 class="text-spa-light font-bold uppercase tracking-widest text-xs mb-6">Visit Us</h4>
+                    <p class="text-gray-400 text-sm leading-loose">
+                        Lot 88, Jalan Damai<br>
+                        Off Jalan Ampang<br>
+                        55000 Kuala Lumpur
+                    </p>
+                </div>
+
+                <div class="md:w-1/3">
+                    <h4 class="text-spa-light font-bold uppercase tracking-widest text-xs mb-6">Opening Hours</h4>
+                    <p class="text-gray-400 text-sm leading-loose">
+                        Tue - Sun: 10am - 10pm<br>
+                        Closed on Mondays
+                    </p>
+                    <div class="flex justify-center md:justify-start space-x-6 mt-6">
+                        <a href="#" class="text-gray-400 hover:text-white transition">IG</a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">FB</a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">WA</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-12 pt-8 text-center text-xs text-gray-500">
+                &copy; 2024 Santai Wellness Spa. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Intersection Observer for Fade-in Animations
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+
+            // 2. Date Validator (Block past dates)
+            const dateInput = document.getElementById('date');
+            if(dateInput) {
+                dateInput.min = new Date().toISOString().split("T")[0];
+            }
+
+            // 3. WhatsApp Integration
+            const form = document.getElementById('bookingForm');
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                // --- CONFIG: YOUR NUMBER HERE ---
+                const spaPhone = "60123456789"; 
+                // --------------------------------
+
+                const name = document.getElementById('name').value;
+                const phone = document.getElementById('phone').value;
+                const treatment = document.getElementById('treatment').value;
+                const date = document.getElementById('date').value;
+                const time = document.getElementById('time').value;
+
+                const message = 
+                    `*HELLO SANTAI WELLNESS*%0a` +
+                    `I would like to book an appointment.%0a%0a` +
+                    `*Name:* ${name}%0a` +
+                    `*Contact:* ${phone}%0a` +
+                    `*Treatment:* ${treatment}%0a` +
+                    `*Date:* ${date}%0a` +
+                    `*Time:* ${time}`;
+
+                window.open(`https://wa.me/${spaPhone}?text=${message}`, '_blank');
+            });
+        });
+    </script>
+</body>
+</html>
